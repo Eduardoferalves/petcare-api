@@ -1,4 +1,6 @@
-@base = http://localhost/petcare
+@base = http://localhost/petcare-api
+# Alternativa sem XAMPP (PHP built-in server via iniciar-petcare.ps1):
+# @base = http://127.0.0.1:8001
 @token = {{login.response.body.token}}
 
 # ============================================================================

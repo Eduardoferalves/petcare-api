@@ -22,7 +22,7 @@ API RESTful para gestão clínica veterinária (**Tutores** e **Pets**), desenvo
 3. **Inicie os serviços Apache e MySQL** no painel de controle do **XAMPP Control Panel**.
 4. **Acesse o phpMyAdmin** em [`http://localhost/phpmyadmin`](http://localhost/phpmyadmin):
    - Clique na aba **SQL** (no menu superior).
-   - Copie e cole todo o conteúdo do arquivo [`banco.sql`](banco.sql) e clique em **Executar** *(o script já cria o banco `petcare-api`, as 4 tabelas e os dados iniciais automaticamente)*.
+   - Copie e cole todo o conteúdo do arquivo [`banco.sql`](banco.sql) e clique em **Executar** *(o script já cria o banco `petcare`, as 4 tabelas e os dados iniciais automaticamente)*.
 5. **Acesse e teste a API** em `http://localhost/petcare-api/` utilizando o **Thunder Client** ou o arquivo [`requisicoes.http`](requisicoes.http) no VS Code (veja a seção [Testando as Rotas](#-testando-as-rotas-thunder-client--rest-client)).
 
 ---
@@ -43,14 +43,15 @@ Contas pré-cadastradas no [`banco.sql`](banco.sql) (hashes gerados com `passwor
 O projeto adota o princípio de **um arquivo por classe/interface** dentro do diretório [`src/`](src/), aplicando encapsulamento, herança, composição, polimorfismo e separação de responsabilidades:
 
 ```text
-petcare-api
+petcare-api/
 ├── .htaccess                     # Reescrita de URLs, UTF-8 e repasse do header Authorization
-├── banco.sql                     # Criação do banco petcare-api, 4 tabelas e dados iniciais
+├── banco.sql                     # Criação do banco petcare, 4 tabelas e dados iniciais
 ├── index.php                     # Front Controller, roteador HTTP e tratamento global de erros
 ├── requisicoes.http              # Suíte de testes com 48 cenários (REST Client)
 ├── README.md                     # Guia rápido e documentação principal
 ├── docs/
-│   └── MER.md                    # Modelagem de Dados (MER) e Mapeamento Relacional
+│   ├── MER.md                    # Modelagem de Dados (MER) e Mapeamento Relacional
+│   └── guia_apresentacao_petcare.md # Guia técnico e roteiro de apresentação
 └── src/
     ├── ApiException.php          # Exceção HTTP estruturada (400, 401, 404, 409, 422)
     ├── Serializavel.php          # Interface para serialização JSON (toArray)
